@@ -1,4 +1,4 @@
-namespace core;
+namespace realtime_rtpmap_core;
 import std;
 
 fn parse_u(s: const u8[:]) -> i64 {

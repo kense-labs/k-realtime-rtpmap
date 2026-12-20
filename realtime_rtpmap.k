@@ -1,6 +1,6 @@
 namespace realtime_rtpmap;
 import std;
-import .internal.core;
+import .internal.realtime_rtpmap_core;
 
 struct CodecMapping {
     ok:           bool = false,
@@ -26,7 +26,7 @@ fn resolve_codec(line: const u8[:], codec_out: u8[>..]&) -> CodecMapping {
     if sp <= 0 || sp + 1 >= line.len {
         return CodecMapping { ok: false, rc: 1, .. };
     }
-    let pt = core::parse_u(line[..sp]);
+    let pt = realtime_rtpmap_core::parse_u(line[..sp]);
     if pt < 0 || pt > 127 {
         return CodecMapping { ok: false, rc: 2, .. };
     }
@@ -45,12 +45,12 @@ fn resolve_codec(line: const u8[:], codec_out: u8[>..]&) -> CodecMapping {
     }
     let codec = rest[..s1];
     let hz_str = if s2 >= 0 { rest[s1 + 1..s2] } else { rest[s1 + 1..] };
-    let hz = core::parse_u(hz_str);
+    let hz = realtime_rtpmap_core::parse_u(hz_str);
     var ch: i64 = 1;
     if s2 >= 0 {
-        ch = core::parse_u(rest[s2 + 1..]);
+        ch = realtime_rtpmap_core::parse_u(rest[s2 + 1..]);
     }
-    if !core::valid_clock(hz) || ch < 1 || ch > 8 {
+    if !realtime_rtpmap_core::valid_clock(hz) || ch < 1 || ch > 8 {
         return CodecMapping { ok: false, rc: 3, payload_type: pt, .. };
     }
     codec_out.clear();
