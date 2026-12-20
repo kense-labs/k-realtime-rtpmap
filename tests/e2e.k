@@ -21,5 +21,15 @@ fn main() {
     // 03: static PCMU mapping
     let r3 = realtime_rtpmap::resolve_codec("0 PCMU/8000", codec);
     assert(r3.ok && !r3.dynamic_pt && codec[..] == "PCMU");
+    // diagnostic coverage
+    assert(realtime_rtpmap::rtpmap_diagnostic(0) == "ok");
+    assert(realtime_rtpmap::rtpmap_diagnostic(1) == "malformed_rtpmap_syntax");
+    assert(realtime_rtpmap::rtpmap_diagnostic(2) == "payload_type_out_of_range");
+    assert(realtime_rtpmap::rtpmap_diagnostic(3) == "unsupported_clock_rate_or_channels");
+    assert(realtime_rtpmap::rtpmap_diagnostic(99) == "unknown_rtpmap_error");
+    assert(realtime_rtpmap::rtpmap_diagnostic(-1) == "unknown_rtpmap_error");
+    // edge coverage
+    let e4 = realtime_rtpmap::resolve_codec("96 opus", keep);
+    assert(!e4.ok && e4.rc == 1);
     print("E2E OK");
 }

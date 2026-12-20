@@ -1,6 +1,6 @@
 package {
     name = "realtime_rtpmap"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K0557 K 有效载荷映射 (网络服务 / 实时媒体传输)"
