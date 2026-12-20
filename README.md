@@ -1,6 +1,6 @@
 # k-realtime-rtpmap
 
-K0557 · 有效载荷映射 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0557 · 有效载荷映射 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 RFC 4566 a=rtpmap 有效载荷映射解析（<pt> <codec>/<clock>[/<ch>]）：校验动态载荷类型 96..127、时钟率与声道数。
 
@@ -11,7 +11,7 @@ RFC 4566 a=rtpmap 有效载荷映射解析（<pt> <codec>/<clock>[/<ch>]）：�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import realtime_rtpmap;`：
 
 ```sh
-k add kense-labs/k-realtime-rtpmap --version "^0.1.0"
+k add kense-labs/k-realtime-rtpmap --version "^0.1.1"
 k lock
 k audit
 ```
