@@ -26,11 +26,11 @@ fn resolve_codec(line: const u8[:], codec_out: u8[>..]&) -> CodecMapping {
     if sp <= 0 || sp + 1 >= line.len {
         return CodecMapping { ok: false, rc: 1, .. };
     }
-    let pt = realtime_rtpmap_core::parse_u(line[..sp]);
+    let pt = realtime_rtpmap_core::parse_u(realtime_rtpmap_core::_k_sub(line[..], 0, sp));
     if pt < 0 || pt > 127 {
         return CodecMapping { ok: false, rc: 2, .. };
     }
-    let rest = line[sp + 1..];
+    let rest = realtime_rtpmap_core::_k_sub(line[..], sp + 1, line.len);
     var s1: i64 = -1;
     var s2: i64 = -1;
     for i in rest.len {
@@ -44,7 +44,7 @@ fn resolve_codec(line: const u8[:], codec_out: u8[>..]&) -> CodecMapping {
         return CodecMapping { ok: false, rc: 1, .. };
     }
     let codec = rest[..s1];
-    let hz_str = if s2 >= 0 { rest[s1 + 1..s2] } else { rest[s1 + 1..] };
+    let hz_str = if s2 >= 0 { realtime_rtpmap_core::_k_sub(rest, s1 + 1, s2) } else { realtime_rtpmap_core::_k_sub(rest, s1 + 1, rest.len) };
     let hz = realtime_rtpmap_core::parse_u(hz_str);
     var ch: i64 = 1;
     if s2 >= 0 {
